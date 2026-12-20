@@ -1,135 +1,100 @@
-# 🌐 Krunal Kaklotar - Portfolio Website
+<div align="center">
 
-### [Visit my live portfolio ↗](https://krunal-018.vercel.app/)
+# Krunal Kaklotar · Portfolio
 
-Welcome to the repository of my personal portfolio website, designed to showcase my academic projects, skills, education, professional experience, and technical achievements. 
+**Personal portfolio for an M.Sc. Digital Technology student focused on AI, ML and Intelligent Systems.**
 
-This project is built using a modern full-stack architecture with a **FastAPI** backend and a **Next.js** (React) frontend.
+[![Live site](https://img.shields.io/badge/Live-krunal--018.vercel.app-3b82f6?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0b0d12)](https://krunal-018.vercel.app/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-3b82f6?style=for-the-badge&logo=nextdotjs&logoColor=white&labelColor=0b0d12)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-3b82f6?style=for-the-badge&logo=react&logoColor=white&labelColor=0b0d12)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-3b82f6?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=0b0d12)](https://tailwindcss.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-API-3b82f6?style=for-the-badge&logo=fastapi&logoColor=white&labelColor=0b0d12)](https://fastapi.tiangolo.com/)
+
+### [▶ Visit the live portfolio](https://krunal-018.vercel.app/)
+
+</div>
 
 ---
 
-## 🏗️ Architecture Overview
+## What's on the site
+
+| Section | Contents |
+| --- | --- |
+| **Hero** | Headline, availability, quick facts and links to LinkedIn and GitHub |
+| **Background** | Short profile and skills grouped by languages, web, AI/ML, and data & hardware |
+| **Selected projects** | Cards with highlights, tech tags, live demo and source links, plus a details view for each project |
+| **Academic record** | M.Sc. at Ostfalia, B.Sc. at VNSGU and school results |
+| **Contact** | Email with a copy button and a form that opens a pre-filled email draft |
+
+Featured projects: [IoT Data Validation & Forecasting System](https://github.com/krunal-018/IOT-Data-Validation-System) · [Niramaya – Health AI](https://github.com/krunal-018/Niramaya-Health-AI-Symptoms-Checker-Project) · [Ro-Ro Ferry Management System](https://github.com/krunal-018/Roro-Ferry-Management-System) · AI-Powered Live Directory (hackathon)
+
+## Tech stack
+
+| Part | Technologies |
+| --- | --- |
+| **Frontend** | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion, Lucide icons |
+| **API (optional)** | FastAPI, SQLModel, SQLite, Uvicorn |
+| **Hosting** | Vercel for the site; [`render.yaml`](render.yaml) for the API on Render |
+
+The live site is a static Next.js page: its content lives in the `DATA` object in [`frontend/src/app/page.tsx`](frontend/src/app/page.tsx). The FastAPI backend serves the same kind of content as a JSON API and is not required to run the site.
+
+## Run the site locally
+
+Requires Node.js 20+.
+
+```bash
+git clone https://github.com/krunal-018/portfolio-web.git
+cd portfolio-web/frontend
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000>. Other scripts: `npm run build`, `npm run start`, `npm run lint`.
+
+**To update content**, edit the `DATA` object at the top of `frontend/src/app/page.tsx` (profile, skills, projects with their links, education). Page title and link previews are set in `frontend/src/app/layout.tsx`.
+
+## Run the API (optional)
+
+Requires Python 3.11+. From the repository root:
+
+```bash
+python -m venv venv
+# Windows: .\venv\Scripts\Activate.ps1   ·   macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
+python seed.py
+uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Interactive docs are at <http://127.0.0.1:8000/docs>.
+
+| Method | Endpoint | Returns |
+| --- | --- | --- |
+| `GET` | `/api/profile` | Profile details |
+| `GET` | `/api/skills` | Skills with categories |
+| `GET` | `/api/projects` | Projects |
+| `GET` | `/api/experience` | Experience entries |
+| `GET` | `/api/education` | Education history |
+| `POST` | `/api/contact` | Stores a contact message in SQLite |
+
+## Project structure
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                 Frontend (Next.js & React)                 │
-│  ├─ Profile Info   ├─ Skills List   ├─ Projects View        │
-│  ├─ Interactive Contact Form                                │
-└──────────────────────┬──────────────────────────────────────┘
-                       │ (JSON API Calls via HTTP)
-┌──────────────────────▼──────────────────────────────────────┐
-│                  FastAPI Backend (Python)                   │
-│  ├─ Profile API    ├─ Skills API    ├─ Projects API         │
-│  ├─ Contact Submission Handler                              │
-└──────────────────────┬──────────────────────────────────────┘
-                       │ (SQLModel ORM)
-┌──────────────────────▼──────────────────────────────────────┐
-│                      SQLite Database                        │
-│  ├─ Profiles   ├─ Skills   ├─ Projects   ├─ Messages        │
-└─────────────────────────────────────────────────────────────┘
+portfolio-web/
+├── frontend/              # Next.js site (deployed to Vercel)
+│   ├── public/images/     # Profile photo
+│   └── src/app/           # layout.tsx (metadata), page.tsx (content + UI), globals.css
+├── backend/               # FastAPI app and SQLModel models
+├── seed.py                # Fills the SQLite database with portfolio content
+├── requirements.txt       # API dependencies
+└── render.yaml            # Render deployment for the API
 ```
 
 ---
 
-## 🛠️ Tech Stack
+<div align="center">
 
-### Frontend
-- **Framework**: [Next.js](https://nextjs.org/) (React 18)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) with PostCSS
-- **Linting & Formatting**: ESLint
+**Krunal Kaklotar** · M.Sc. Digital Technology, Ostfalia University of Applied Sciences
 
-### Backend
-- **Framework**: [FastAPI](https://fastapi.tiangolo.com/) (Python 3.9+)
-- **ORM & Database Modeling**: [SQLModel](https://sqlmodel.tiangolo.com/) (based on SQLAlchemy & Pydantic)
-- **Database**: SQLite (local storage)
-- **Server**: [Uvicorn](https://www.uvicorn.org/)
+[Portfolio](https://krunal-018.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/krunal-kaklotar/) · [GitHub](https://github.com/krunal-018)
 
----
-
-## 🚀 Local Setup & Development
-
-### 1. Prerequisites
-Ensure you have the following installed:
-- **Node.js** (v16.0+)
-- **Python** (v3.9+)
-
----
-
-### 2. Backend Setup & Run
-
-1. Navigate to the root directory and create a Python virtual environment:
-   ```bash
-   python -m venv venv
-   ```
-
-2. Activate the virtual environment:
-   * **Windows (PowerShell)**:
-     ```powershell
-     .\venv\Scripts\Activate.ps1
-     ```
-   * **macOS/Linux**:
-     ```bash
-     source venv/bin/activate
-     ```
-
-3. Install the backend dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Seed the database with portfolio information:
-   ```bash
-   python seed.py
-   ```
-
-5. Run the FastAPI development server:
-   ```bash
-   uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
-   ```
-   * *Swagger/OpenAPI docs are available at:* `http://127.0.0.1:8000/docs`
-
----
-
-### 3. Frontend Setup & Run
-
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-
-2. Install Node packages:
-   ```bash
-   npm install
-   ```
-
-3. Run the Next.js development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your web browser to view the portfolio.
-
----
-
-## 🔌 API Endpoints Reference
-
-The backend exposes the following API routes:
-
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| **GET** | `/api/profile` | Returns the developer's profile details. |
-| **GET** | `/api/skills` | Returns a list of technical skills categorized by type. |
-| **GET** | `/api/projects` | Returns all featured projects. |
-| **GET** | `/api/experience` | Returns career history & professional experience. |
-| **GET** | `/api/education` | Returns educational history. |
-| **POST** | `/api/contact` | Receives and stores visitor messages submitted through the contact form. |
-
----
-
-## ☁️ Deployment
-
-This project is configured for easy deployment on platforms like **Render** using the provided [render.yaml](file:///C:/Users/kruna/portfolio-web/render.yaml) file:
-
-- **Build Command**: `pip install -r requirements.txt && python seed.py`
-- **Start Command**: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
+</div>
