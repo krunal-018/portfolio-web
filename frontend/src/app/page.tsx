@@ -139,7 +139,9 @@ const DATA = {
       ],
       technologies: ["FastAPI", "React", "Redis", "Celery"],
       date_range: "Hackathon 2026",
-      links: []
+      links: [
+        { label: "Project site", href: "https://krunal-018.github.io/ai-live-directory/", kind: "site" }
+      ]
     }
   ] as Project[],
   education: [
