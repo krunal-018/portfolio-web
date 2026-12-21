@@ -10,6 +10,8 @@ export type Project = {
   technologies: string[];
   date_range: string;
   links: ProjectLink[];
+  /** Screenshot shown on the card, 1200x750 (16:10). */
+  image?: { src: string; alt: string };
 };
 export type Education = {
   id: number;
@@ -57,6 +59,7 @@ export const DATA = {
   projects: [
     {
       id: 1,
+      image: { src: "/images/projects/iot.webp", alt: "IoT Data Validation project site: Sense HAT LED matrix and a sensor validator demo" },
       title: "IoT Data Validation & Forecasting System",
       description: "Python framework that checks IoT data quality, logs every result to SQLite and shows it on a Raspberry Pi Sense HAT LED matrix, with a trend forecast for the next sensor sample.",
       association: "Ostfalia University of Applied Sciences",
@@ -75,6 +78,7 @@ export const DATA = {
     },
     {
       id: 2,
+      image: { src: "/images/projects/niramaya.webp", alt: "Niramaya Health AI: biomedical evidence workspace with health chat" },
       title: "Niramaya – Health AI",
       description: "Biomedical evidence workspace with AI-assisted health explanations, literature search, and visit preparation.",
       association: "VNSGU, Surat",
@@ -93,6 +97,7 @@ export const DATA = {
     },
     {
       id: 3,
+      image: { src: "/images/projects/roro.webp", alt: "RoroFerry booking site: ferry hero image and schedule search form" },
       title: "RORO Ferry Service Management System",
       description: "Web-based Ro-Ro ferry booking and management system with a passenger site and a full admin panel.",
       association: "VNSGU, Surat",
@@ -111,6 +116,7 @@ export const DATA = {
     },
     {
       id: 4,
+      image: { src: "/images/projects/directory.webp", alt: "AI-Powered Live Directory: interactive pipeline demo comparing a business website with its listing" },
       title: "AI-Powered Live Directory",
       description: "Real-time business directory engine built with a team during the Kill the Search Bar hackathon.",
       association: "Hackathon Project",
