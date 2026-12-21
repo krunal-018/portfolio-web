@@ -1,7 +1,0 @@
-fastapi
-uvicorn
-sqlmodel
-sqlalchemy
-pydantic
-pydantic-settings
-python-dotenv

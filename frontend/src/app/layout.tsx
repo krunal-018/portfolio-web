@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -15,20 +15,32 @@ const geistMono = Geist_Mono({
 const description =
   "M.Sc. Digital Technology student at Ostfalia University building Python, AI/ML and IoT projects. Seeking Werkstudent roles in AI / Machine Learning engineering.";
 
+const title = "Krunal Kaklotar · AI, ML & Intelligent Systems";
+
+// The share image comes from app/opengraph-image.tsx and the favicon from app/icon.tsx.
 export const metadata: Metadata = {
   metadataBase: new URL("https://krunal-018.vercel.app"),
-  title: "Krunal Kaklotar · AI, ML & Intelligent Systems",
+  title,
   description,
-  authors: [{ name: "Krunal Kaklotar" }],
+  authors: [{ name: "Krunal Kaklotar", url: "https://krunal-018.vercel.app" }],
+  keywords: ["Krunal Kaklotar", "Werkstudent", "AI", "Machine Learning", "Python", "IoT", "Ostfalia", "Digital Technology"],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Krunal Kaklotar · AI, ML & Intelligent Systems",
+    title,
     description,
     url: "/",
     siteName: "Krunal Kaklotar",
-    images: [{ url: "/images/profile.jpg", alt: "Krunal Kaklotar" }],
-    type: "website",
+    locale: "en_US",
+    type: "profile",
   },
-  twitter: { card: "summary", title: "Krunal Kaklotar", description },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
 };
 
 export default function RootLayout({

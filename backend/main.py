@@ -1,6 +1,7 @@
+import os
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from sqlmodel import Session, select
+from sqlmodel import Field, Session, SQLModel, select
 from typing import List
 try:
     from models import Profile, Skill, Project, Experience, Education, ContactMessage, engine, create_db_and_tables
@@ -19,13 +20,27 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Krunal Kaklotar Portfolio API", lifespan=lifespan)
 
+# Only the portfolio site (and local dev) may call the API from a browser.
+# Override with a comma-separated ALLOWED_ORIGINS environment variable.
+ALLOWED_ORIGINS = os.getenv(
+    "ALLOWED_ORIGINS",
+    "https://krunal-018.vercel.app,http://localhost:3000,http://127.0.0.1:3000",
+).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For development; in production, specify your domain
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[o.strip() for o in ALLOWED_ORIGINS if o.strip()],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
+
+
+class ContactIn(SQLModel):
+    """Validated contact form input (table models skip validation)."""
+    name: str = Field(min_length=1, max_length=100)
+    email: str = Field(max_length=254, schema_extra={"pattern": r"^[^@\s]+@[^@\s]+\.[^@\s]+$"})
+    message: str = Field(min_length=1, max_length=2000)
 
 def get_session():
     with Session(engine) as session:
@@ -57,8 +72,8 @@ def get_education(session: Session = Depends(get_session)):
     return education
 
 @app.post("/api/contact")
-def post_contact(message: ContactMessage, session: Session = Depends(get_session)):
-    message.timestamp = datetime.now().isoformat()
+def post_contact(payload: ContactIn, session: Session = Depends(get_session)):
+    message = ContactMessage(**payload.model_dump(), timestamp=datetime.now().isoformat())
     session.add(message)
     session.commit()
     session.refresh(message)
